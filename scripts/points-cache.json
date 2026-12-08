@@ -1,0 +1,247 @@
+{
+ "alamo": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 34.234,
+  "lon": -113.578,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 15.5,
+    "id": "QHQA3",
+    "name": "SMITH PEAK"
+   },
+   {
+    "distance_mi": 41.8,
+    "id": "MATW",
+    "name": "Tiger Wash Fan"
+   },
+   {
+    "distance_mi": 48.0,
+    "id": "MAWA",
+    "name": "Wickenburg Airport"
+   },
+   {
+    "distance_mi": 67.1,
+    "id": "RVYC1",
+    "name": "RICE VALLEY"
+   },
+   {
+    "distance_mi": 76.0,
+    "id": "KBXK",
+    "name": "Buckeye Municipal Airport"
+   }
+  ],
+  "x": 109,
+  "y": 100
+ },
+ "apache": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 33.58,
+  "lon": -111.2333,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 20.5,
+    "id": "TTBA3",
+    "name": "TONTO BASIN"
+   },
+   {
+    "distance_mi": 29.8,
+    "id": "KFFZ",
+    "name": "Mesa / Falcon Field"
+   },
+   {
+    "distance_mi": 30.1,
+    "id": "KIWA",
+    "name": "Phoenix-Mesa Gateway Airport"
+   },
+   {
+    "distance_mi": 32.1,
+    "id": "QGLA3",
+    "name": "GLOBE"
+   },
+   {
+    "distance_mi": 39.6,
+    "id": "KCHD",
+    "name": "Chandler, Chandler Municipal Airport"
+   }
+  ],
+  "x": 190,
+  "y": 60
+ },
+ "bartlett": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 33.8167,
+  "lon": -111.6333,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 18.7,
+    "id": "TTBA3",
+    "name": "TONTO BASIN"
+   },
+   {
+    "distance_mi": 21.8,
+    "id": "KSDL",
+    "name": "Scottsdale Airport"
+   },
+   {
+    "distance_mi": 24.9,
+    "id": "KFFZ",
+    "name": "Mesa / Falcon Field"
+   },
+   {
+    "distance_mi": 26.4,
+    "id": "KDVT",
+    "name": "Phoenix, Phoenix-Deer Valley Municipal Airport"
+   },
+   {
+    "distance_mi": 34.3,
+    "id": "KPHX",
+    "name": "Phoenix, Phoenix Sky Harbor International Airport"
+   }
+  ],
+  "x": 177,
+  "y": 72
+ },
+ "canyon": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 33.54,
+  "lon": -111.46,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 16.5,
+    "id": "KFFZ",
+    "name": "Mesa / Falcon Field"
+   },
+   {
+    "distance_mi": 18.9,
+    "id": "KIWA",
+    "name": "Phoenix-Mesa Gateway Airport"
+   },
+   {
+    "distance_mi": 24.2,
+    "id": "TTBA3",
+    "name": "TONTO BASIN"
+   },
+   {
+    "distance_mi": 27.1,
+    "id": "KSDL",
+    "name": "Scottsdale Airport"
+   },
+   {
+    "distance_mi": 27.6,
+    "id": "KCHD",
+    "name": "Chandler, Chandler Municipal Airport"
+   }
+  ],
+  "x": 182,
+  "y": 59
+ },
+ "pleasant": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 33.877,
+  "lon": -112.2733,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 17.5,
+    "id": "KDVT",
+    "name": "Phoenix, Phoenix-Deer Valley Municipal Airport"
+   },
+   {
+    "distance_mi": 24.2,
+    "id": "KGEU",
+    "name": "Glendale, Glendale Municipal Airport"
+   },
+   {
+    "distance_mi": 24.6,
+    "id": "KLUF",
+    "name": "Luke Air Force Base / Phoenix"
+   },
+   {
+    "distance_mi": 27.2,
+    "id": "KSDL",
+    "name": "Scottsdale Airport"
+   },
+   {
+    "distance_mi": 31.0,
+    "id": "MAWA",
+    "name": "Wickenburg Airport"
+   }
+  ],
+  "x": 154,
+  "y": 78
+ },
+ "roosevelt": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 33.67,
+  "lon": -111.15,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 16.6,
+    "id": "TTBA3",
+    "name": "TONTO BASIN"
+   },
+   {
+    "distance_mi": 32.4,
+    "id": "QGLA3",
+    "name": "GLOBE"
+   },
+   {
+    "distance_mi": 36.4,
+    "id": "KFFZ",
+    "name": "Mesa / Falcon Field"
+   },
+   {
+    "distance_mi": 37.8,
+    "id": "KIWA",
+    "name": "Phoenix-Mesa Gateway Airport"
+   },
+   {
+    "distance_mi": 42.5,
+    "id": "QHTA3",
+    "name": "HILLTOP"
+   }
+  ],
+  "x": 194,
+  "y": 63
+ },
+ "saguaro": {
+  "fetched_at": "2026-12-08T08:38:47-07:00",
+  "lat": 33.568,
+  "lon": -111.545,
+  "office": "PSR",
+  "stations": [
+   {
+    "distance_mi": 12.9,
+    "id": "KFFZ",
+    "name": "Mesa / Falcon Field"
+   },
+   {
+    "distance_mi": 18.4,
+    "id": "KIWA",
+    "name": "Phoenix-Mesa Gateway Airport"
+   },
+   {
+    "distance_mi": 22.0,
+    "id": "KSDL",
+    "name": "Scottsdale Airport"
+   },
+   {
+    "distance_mi": 24.7,
+    "id": "TTBA3",
+    "name": "TONTO BASIN"
+   },
+   {
+    "distance_mi": 25.7,
+    "id": "KCHD",
+    "name": "Chandler, Chandler Municipal Airport"
+   }
+  ],
+  "x": 179,
+  "y": 61
+ }
+}
