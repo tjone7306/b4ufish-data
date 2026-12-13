@@ -7,7 +7,7 @@ Compact UTF-8 JSON. All numbers may be null. Times ISO 8601 with -07:00 (America
  "generated_at": "2026-12-08T09:15:02-07:00",      // when this run finished
  "source": "National Weather Service (api.weather.gov)",
  "credit": "Weather: National Weather Service",
- "lakes": [  // always 7, this order: pleasant, roosevelt, apache, canyon, saguaro, bartlett, alamo
+ "lakes": [  // this order: the core 7 (pleasant, roosevelt, apache, canyon, saguaro, bartlett, alamo; always present), then the 8 statewide lakes (horseshoe, mead, powell, mohave, lyman, sancarlos, havasu, cragin; added Dec 12 2026, app build 41+). Readers must pick lakes BY KEY.
   { "key": "pleasant", "name": "Lake Pleasant", "lat": 33.866, "lon": -112.272,
     "grid": {"office": "PSR", "x": 0, "y": 0},
     "updated_at": "...",            // when THIS lake's data was last fetched OK (kept from previous file if this run failed for the lake)
@@ -26,4 +26,4 @@ Compact UTF-8 JSON. All numbers may be null. Times ISO 8601 with -07:00 (America
   }
  ]
 }
-Rules: never invent values (null instead). If a lake fails this run, keep its previous block and set stale=true (updated_at unchanged). If ALL lakes fail, do not overwrite the file. Retry rate-limit (429) / 5xx at most once per ~60 s, max 2 retries per URL. Size target < 400 KB.
+Rules: never invent values (null instead). If a lake fails this run, keep its previous block and set stale=true (updated_at unchanged). If ALL lakes fail, do not overwrite the file. Retry rate-limit (429) / 5xx at most once per ~60 s, max 2 retries per URL. Size target < 1 MB (15 lakes are ~430 KB). A statewide lake that fails with no previous block is left out of that run (never blocks the core 7).

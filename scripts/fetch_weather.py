@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build weather.json for the 7 B4UFish lakes from the National Weather Service (api.weather.gov).
+"""Build weather.json for the 15 B4UFish lakes (7 core + 8 statewide) from the National Weather Service (api.weather.gov).
 
 Contract: docs/weather-json.md. Python 3.9+, stdlib only.
 
 Per lake: /points -> gridpoint /forecast, /forecast/hourly, raw /gridpoints (sky, gust, PoP, wind)
 -> nearest observation station latest + last 24 h -> /alerts/active?point=.
 A lake whose forecast fetch fails keeps its previous block with stale=true. If every lake fails,
-the file is not written and the script exits 1. The output is written atomically (tmp + rename).
+the file is not written and the script exits 1. A STATEWIDE lake that fails with no previous block is
+left out of this run (it never blocks the core seven); a core lake with no previous block still fails the run. The output is written atomically (tmp + rename).
 
 User-Agent: "B4UFish (b4u.fish)". NWS asks for a contact in the User-Agent; set it outside the
 repo with the env var B4UFISH_NWS_CONTACT (run.sh reads ~/.config/b4ufish-weather.env).
@@ -29,7 +30,7 @@ POINTS_CACHE = ROOT / "scripts" / "points-cache.json"
 LOG_FILE = Path.home() / "Library" / "Logs" / "b4ufish-weather.log"
 API = "https://api.weather.gov"
 MST = timezone(timedelta(hours=-7))  # America/Phoenix, no DST
-MAX_BYTES = 400 * 1024
+MAX_BYTES = 1024 * 1024  # 15 lakes are ~430 KB (7 were ~200 KB)
 MIN_BYTES = 2 * 1024
 POINTS_MAX_AGE = timedelta(days=7)
 
@@ -45,7 +46,18 @@ LAKES = [
     ("saguaro", "Saguaro", 33.568, -111.545),
     ("bartlett", "Bartlett", 33.8167, -111.6333),
     ("alamo", "Alamo", 34.234, -113.578),
+    # Statewide lakes (Dec 12 2026, app build 41+): appended AFTER the core seven so the core order is
+    # unchanged. Coordinates = the app's StatewideCatalog (Shared/Feed/StatewideLakes.swift).
+    ("horseshoe", "Horseshoe Lake", 33.99788479, -111.72353901),
+    ("mead", "Lake Mead", 36.13164568, -114.4425973),
+    ("powell", "Lake Powell", 36.99261838, -111.47845079),
+    ("mohave", "Lake Mohave", 35.42989177, -114.64757333),
+    ("lyman", "Lyman Lake", 34.37448424, -109.3848182),
+    ("sancarlos", "San Carlos Lake", 33.1753361, -110.5280194),
+    ("havasu", "Lake Havasu", 34.450302, -114.370267),
+    ("cragin", "C.C. Cragin (Blue Ridge)", 34.55226568, -111.18849707),
 ]
+CORE_KEYS = {"pleasant", "roosevelt", "apache", "canyon", "saguaro", "bartlett", "alamo"}
 
 DIRS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
           "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
@@ -412,7 +424,10 @@ def log_line(msg):
 
 def validate(doc, raw):
     assert doc.get("schema_version") == 1
-    assert [lk["key"] for lk in doc["lakes"]] == [k for k, _, _, _ in LAKES], "lake order"
+    keys = [lk["key"] for lk in doc["lakes"]]
+    # Contract order (LAKES); a statewide lake may be missing (failed with no previous block).
+    assert keys == [k for k, _, _, _ in LAKES if k in keys], "lake order"
+    assert CORE_KEYS.issubset(keys), "core lakes"
     assert MIN_BYTES <= len(raw) <= MAX_BYTES, "size %d" % len(raw)
     for lk in doc["lakes"]:
         assert isinstance(lk.get("daily"), list) and isinstance(lk.get("hourly"), list), lk["key"]
@@ -439,8 +454,10 @@ def main():
                 old["stale"] = True
                 lakes.append(old)
                 stale.append(key)
-            else:
+            elif key in CORE_KEYS:
                 missing.append(key)
+            else:
+                log_warn("statewide lake %s left out (no previous block)" % key)
     try:
         save_points_cache(cache)
     except OSError as e:
