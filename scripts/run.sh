@@ -1,6 +1,6 @@
 #!/bin/bash
 # B4UFish weather publisher. launchd fires this every 15 min (com.tim.b4ufish-weather).
-# Schedule (America/Phoenix): 04:00-23:59 every invocation (15 min); 00:00-03:59 only when minute < 15 (hourly).
+# Schedule (America/Phoenix): every 15 min around the clock (24/7).
 # Never force-pushes. A lock dir prevents overlapping runs.
 set -u
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin"
@@ -10,12 +10,6 @@ LOG="$HOME/Library/Logs/b4ufish-weather.log"
 
 # Optional, kept out of the repo: B4UFISH_NWS_CONTACT=... (contact for the NWS User-Agent)
 [ -f "$HOME/.config/b4ufish-weather.env" ] && . "$HOME/.config/b4ufish-weather.env" && export B4UFISH_NWS_CONTACT
-
-H=$(TZ=America/Phoenix date +%H); M=$(TZ=America/Phoenix date +%M)
-H=$((10#$H)); M=$((10#$M))
-if [ "$H" -lt 4 ]; then
-  [ "$M" -lt 15 ] || exit 0
-fi
 
 if ! mkdir "$LOCK" 2>/dev/null; then
   echo "$(TZ=America/Phoenix date +%FT%T%z) SKIP previous run still holds $LOCK" >> "$LOG"
