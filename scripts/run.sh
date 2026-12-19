@@ -1,6 +1,6 @@
 #!/bin/bash
 # B4UFish weather publisher. launchd fires this every 15 min (com.tim.b4ufish-weather).
-# Schedule (America/Phoenix): 04:00-19:59 every invocation; 20:00-03:59 only when minute < 15 (hourly).
+# Schedule (America/Phoenix): 04:00-23:59 every invocation (15 min); 00:00-03:59 only when minute < 15 (hourly).
 # Never force-pushes. A lock dir prevents overlapping runs.
 set -u
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin"
@@ -13,7 +13,7 @@ LOG="$HOME/Library/Logs/b4ufish-weather.log"
 
 H=$(TZ=America/Phoenix date +%H); M=$(TZ=America/Phoenix date +%M)
 H=$((10#$H)); M=$((10#$M))
-if [ "$H" -lt 4 ] || [ "$H" -ge 20 ]; then
+if [ "$H" -lt 4 ]; then
   [ "$M" -lt 15 ] || exit 0
 fi
 
